@@ -22,7 +22,7 @@ public class App {
         for (Person person : persona) {
             System.out.println(person);
         }
-        System.out.println("---- Ordenadas por edad ----");
+        System.out.println("---- Ordenadas por nombre ----");
 
         pController.sortPersonByName(personaClonado);
 
