@@ -31,7 +31,57 @@ public class PersonController {
             }
 
             personas[j+1] = aux;
+            
         }
     }
 
+    public void mostrarArreglo(Person[] personas){
+        for (Person person : personas) {
+            System.out.println(person);
+        }
+    }
+
+     public void sortPersonByAvrNotas(Person[] personas){
+        for (int i = 0; i < personas.length-1; i++) {
+            int index = i;
+            for (int j =i+1; j < personas.length; j++) {
+                // Comparacion para actualizar el indice
+                if (personas[j].getPromedio()<personas[index].getPromedio()) {
+                    index=j;
+                }
+            }
+            //Pregunto si el inde es != de i
+            if (i!=index) {
+                Person aux = personas[i];
+                personas[i]=personas[index];
+                personas[index]=aux;
+                
+            }
+        }
+     }
+     // 
+     //Ordenas el arreglo de personas por un valor de su nombre
+     // el valor del nombre sera la cantidad de letras
+     // donde las vocales valen 5 y consonantes valen el valor de la edad
+     public void sortPersonByNameValue(Person[] personas){
+        for (int i = 0; i < personas.length-1; i++) {
+            int index = i;
+            for (int j =i+1; j < personas.length; j++) {
+                // Comparacion para actualizar el indice
+                if (personas[j].getValorNombre()<personas[index].getValorNombre()) {
+                    index=j;
+                }
+            }
+            //Pregunto si el inde es != de i
+            if (i!=index) {
+                Person aux = personas[i];
+                personas[i]=personas[index];
+                personas[index]=aux;
+                
+            }
+        }
+
+
+     }
+     
 }
